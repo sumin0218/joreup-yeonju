@@ -1,9 +1,9 @@
-import { buildPoster, enterPoster } from "./poster.js?v=1";
+import { buildPoster, enterPoster } from "./poster.js?v=2";
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const data = await fetch("data/site.json?v=1").then((r) => r.json());
+const data = await fetch("data/site.json?v=2").then((r) => r.json());
 const C = data.concert, LINKS = { ...data.links, mapUrl: C.mapUrl };
 
 // data-f="키" 자리에 공연 정보 채우기

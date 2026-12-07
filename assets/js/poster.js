@@ -35,19 +35,19 @@ const MOTION = {
 // 포스터 위 글자 (Figma 텍스트 레이어 위치 그대로, 실제 글자로 그려요)
 function textLayers(C) {
   return `
-    <div class="pt pt-info" style="left:52px;top:2074px">
+    <div class="pt pt-info" style="left:1.4823%;top:41.8145%">
       <p>January 30, 2027, ${C.timeEn}</p><p>&nbsp;</p><p>&nbsp;</p>
       <p>${C.venueEn}</p><p>&nbsp;</p>
       <p>B1, 12 Juheung-gil, Seocho-gu,</p><p>Seoul, South Korea</p><p>&nbsp;</p>
       <p>TICKET PRICE : ${C.priceEn}</p><p>&nbsp;</p>
       <p>GUEST : Sycho, Jxell</p><p>and more...</p>
     </div>
-    <p class="pt pt-ko" style="left:60px;top:2215px">졸업연주</p>
-    <p class="pt pt-bar" style="left:72px;top:4806px">2027 년 1월 30일 18:00 펄스 라이브 홀 (${C.address.replace(", B1", " B1")})</p>`;
+    <p class="pt pt-ko" style="left:1.7104%;top:44.6573%">졸업연주</p>
+    <p class="pt pt-bar" style="left:2.0525%;top:96.8952%">2027 년 1월 30일 18:00 펄스 라이브 홀 (${C.address.replace(", B1", " B1")})</p>`;
 }
 
 export async function buildPoster(root, C) {
-  const layers = await fetch("assets/img/poster/layers.json?v=1").then((r) => r.json());
+  const layers = await fetch("assets/img/poster/layers.json?v=2").then((r) => r.json());
   const frame = document.createElement("div");
   frame.className = "frame";
   for (const L of layers) {
@@ -55,18 +55,15 @@ export async function buildPoster(root, C) {
     const el = document.createElement("div");
     el.className = `pl idle-${m.idle}`;
     el.dataset.id = L.id;
-    el.style.cssText = `left:${L.x}px;top:${L.y}px;width:${L.w}px;height:${L.h}px;--o:${m.o || "50% 50%"};--a:${m.a || 0}deg;--d:${(3 + (L.w % 7) * 0.35).toFixed(2)}s;--dl:${(-(L.h % 5) * 0.6).toFixed(2)}s`;
-    el.innerHTML = `<img src="assets/img/poster/${L.id}.webp?v=1" alt="" draggable="false" ${L.id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+    const P = (v, base) => `${(v / base * 100).toFixed(4)}%`;
+    el.style.cssText = `left:${P(L.x, FRAME.w)};top:${P(L.y, FRAME.h)};width:${P(L.w, FRAME.w)};height:${P(L.h, FRAME.h)};--o:${m.o || "50% 50%"};--a:${m.a || 0}deg;--d:${(3 + (L.w % 7) * 0.35).toFixed(2)}s;--dl:${(-(L.h % 5) * 0.6).toFixed(2)}s`;
+    el.innerHTML = `<img src="assets/img/poster/${L.id}.webp?v=2" alt="" draggable="false" ${L.id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
     frame.append(el);
     // 글자는 막대 바로 위, 깡통 무리보다 위에
     if (L.id === "bar") frame.insertAdjacentHTML("beforeend", textLayers(C));
   }
   root.append(frame);
 
-  // 화면 크기에 맞춰 3508px 프레임을 축소
-  const fit = () => root.style.setProperty("--s", root.clientWidth / FRAME.w);
-  fit();
-  new ResizeObserver(fit).observe(root);
 
   // 이미지가 다 뜰 때까지 기다렸다가 시작 (최대 4초)
   const imgs = [...frame.querySelectorAll("img")];
@@ -94,7 +91,7 @@ export function enterPoster(root, frame) {
       case "rise":  tl.from(el, { yPercent: 45, opacity: 0, duration: 0.9, ease: "back.out(1.3)" }, t); break;
       case "drop":  tl.from(el, { yPercent: -120, rotation: -18, opacity: 0, duration: 0.8, ease: "bounce.out" }, t); break;
       case "slam":  tl.from(el, { scale: 2.6, rotation: -12, opacity: 0, duration: 0.45, ease: "power4.in" }, t)
-                      .to(frame, { keyframes: [{ x: -28, y: 14 }, { x: 24, y: -10 }, { x: -12, y: 6 }, { x: 0, y: 0 }], duration: 0.4, ease: "none" }, t + 0.45); break;
+                      .to(frame, { keyframes: [{ xPercent: -1.2, yPercent: .45 }, { xPercent: 1, yPercent: -.35 }, { xPercent: -.5, yPercent: .2 }, { xPercent: 0, yPercent: 0 }], duration: 0.4, ease: "none" }, t + 0.45); break;
       case "spin":  tl.from(el, { rotation: -540, scale: 0.2, opacity: 0, duration: 1, ease: "power3.out" }, t); break;
       case "swing": tl.from(el, { yPercent: -160, rotation: 40, duration: 1, ease: "elastic.out(1, 0.45)" }, t); break;
       case "right": tl.from(el, { xPercent: 120, rotation: 25, opacity: 0, duration: 0.8, ease: "back.out(1.5)" }, t); break;

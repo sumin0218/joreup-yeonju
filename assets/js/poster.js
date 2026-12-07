@@ -47,7 +47,7 @@ function textLayers(C) {
 }
 
 export async function buildPoster(root, C) {
-  const layers = await fetch("assets/img/poster/layers.json?v=2").then((r) => r.json());
+  const layers = await fetch("assets/img/poster/layers.json?v=3").then((r) => r.json());
   const frame = document.createElement("div");
   frame.className = "frame";
   for (const L of layers) {
@@ -57,7 +57,7 @@ export async function buildPoster(root, C) {
     el.dataset.id = L.id;
     const P = (v, base) => `${(v / base * 100).toFixed(4)}%`;
     el.style.cssText = `left:${P(L.x, FRAME.w)};top:${P(L.y, FRAME.h)};width:${P(L.w, FRAME.w)};height:${P(L.h, FRAME.h)};--o:${m.o || "50% 50%"};--a:${m.a || 0}deg;--d:${(3 + (L.w % 7) * 0.35).toFixed(2)}s;--dl:${(-(L.h % 5) * 0.6).toFixed(2)}s`;
-    el.innerHTML = `<img src="assets/img/poster/${L.id}.webp?v=2" alt="" draggable="false" ${L.id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+    el.innerHTML = `<img src="assets/img/poster/${L.id}.webp?v=3" alt="" draggable="false" ${L.id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
     frame.append(el);
     // 글자는 막대 바로 위, 깡통 무리보다 위에
     if (L.id === "bar") frame.insertAdjacentHTML("beforeend", textLayers(C));

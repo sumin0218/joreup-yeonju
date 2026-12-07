@@ -49,7 +49,7 @@ a { color: inherit; }
 .sound-on .eq i:nth-child(2) { animation-delay: -.3s; }
 .sound-on .eq i:nth-child(3) { animation-delay: -.6s; }
 @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
-.sound:not([aria-pressed="true"]) { animation: hint 2.2s ease-in-out 4.2s 3; }
+
 @keyframes hint { 0%, 100% { transform: none; } 50% { transform: scale(1.1); } }
 
 /* ── 메인 ── */
@@ -141,7 +141,7 @@ a { color: inherit; }
 .album-list { display: grid; gap: 80px; }
 .album { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 52px; align-items: center; }
 .album.rev .album-cover { order: 2; }
-.album-cover { transform: rotate(-3deg); transition: transform .4s; }
+.album-cover { display: block; transform: rotate(-3deg); transition: transform .4s; }
 .album.rev .album-cover { transform: rotate(3deg); }
 .album-cover:hover { transform: rotate(0) scale(1.02); }
 .album-cover img { width: 100%; border: 8px solid var(--paper); box-shadow: 16px 18px 0 rgba(0, 0, 0, .5); }
@@ -152,24 +152,33 @@ a { color: inherit; }
 .album-date { display: inline-block; margin: 18px 0 0; padding: 7px 11px; background: var(--yellow); color: var(--ink); font: 900 12px/1 var(--sans); letter-spacing: .12em; }
 .album-desc { margin: 18px 0 0; font-size: 16px; color: #ccc; }
 .tracks { margin: 18px 0 0; padding-left: 1.4em; font-weight: 700; }
+.album-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 12px 18px; background: var(--paper); color: var(--ink); font: 900 16px/1 var(--sans); text-decoration: none; box-shadow: 5px 5px 0 var(--flame); transition: transform .15s, box-shadow .15s; }
+.album-link:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--flame); }
+.album-link b { color: var(--flame); }
+.stub-grid small { font-size: 14px; font-weight: 700; color: #555; }
 .tracks-soon { margin: 18px 0 0; color: #8a8a8a; font-size: 14px; }
 
 /* 출연진 */
-.lineup-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.pf { padding: 14px; background: var(--paper); color: var(--ink); box-shadow: 7px 7px 0 var(--purple); }
-.pf:nth-child(2n) { transform: rotate(1.2deg); }
-.pf:nth-child(2n+1) { transform: rotate(-1deg); }
-.pf.main { grid-column: span 2; grid-row: span 2; box-shadow: 10px 10px 0 var(--flame); }
-.pf-photo { aspect-ratio: 1; display: grid; place-items: center; background: #2a2a2a; margin-bottom: 14px; overflow: hidden; }
-.pf.main .pf-photo { background: var(--green); }
+.lineup-list { display: grid; gap: 56px; }
+.lu-head { margin: 0 0 22px; font: 400 26px/1 var(--cond); letter-spacing: .14em; color: var(--flame); }
+.lu-main { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 680px; }
+.pf { padding: 16px; background: var(--paper); color: var(--ink); box-shadow: 10px 10px 0 var(--flame); }
+.pf:nth-child(1) { transform: rotate(-1.2deg); }
+.pf:nth-child(2) { transform: rotate(1.2deg); box-shadow: 10px 10px 0 var(--purple); }
+.pf-photo { aspect-ratio: 1; display: grid; place-items: center; background: var(--green); margin-bottom: 14px; overflow: hidden; }
+.pf:nth-child(2) .pf-photo { background: var(--purple); }
 .pf-photo img { width: 100%; height: 100%; object-fit: cover; }
-.pf-photo span { font: 400 64px/1 var(--cond); color: #555; }
-.pf.main .pf-photo span { font-size: 150px; color: var(--yellow); }
-.pf-role { margin: 0; font: 400 14px/1 var(--cond); letter-spacing: .28em; color: var(--flame); }
-.pf-name { margin: 6px 0 0; font: 900 21px/1.2 var(--sans); }
-.pf.main .pf-name { font-size: 36px; }
-.pf-en { margin: 2px 0 0; font: 400 16px/1.1 var(--cond); letter-spacing: .06em; color: #666; }
-.pf.main .pf-en { font-size: 24px; }
+.pf-photo span { font: 400 clamp(90px, 14vw, 160px)/1 var(--cond); color: var(--yellow); }
+.pf-name { margin: 0; font: 900 clamp(26px, 3.4vw, 36px)/1.15 var(--sans); }
+.pf-en { margin: 2px 0 0; font: 400 22px/1.1 var(--cond); letter-spacing: .06em; color: #666; }
+.lu-guests { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 16px; }
+.lu-guests li {
+  padding: 12px 18px; background: var(--paper); color: var(--ink); font: 900 clamp(18px, 2.2vw, 24px)/1 var(--sans);
+  box-shadow: 5px 5px 0 var(--green); transform: rotate(var(--r)); transition: transform .2s;
+}
+.lu-guests li:nth-child(3n+2) { box-shadow: 5px 5px 0 var(--purple); }
+.lu-guests li:nth-child(3n) { box-shadow: 5px 5px 0 var(--flame); }
+.lu-guests li:hover { transform: rotate(0) scale(1.06); }
 
 /* 예매 */
 .booking { text-align: center; padding-bottom: 150px; }
@@ -188,7 +197,6 @@ a { color: inherit; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: calc(var(--topbar) + 18px); }
   .poster { width: min(100%, 560px); margin: 0 auto; }
   .hero-info { max-width: 560px; width: 100%; margin: 0 auto; }
-  .lineup-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   :root { --topbar: 52px; }

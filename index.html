@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>졸업연주 : The Concert — 김종호</title>
+  <meta name="description" content="김종호 졸업연주 : The Concert · 2027.01.30 (토) 18:00 · 펄스 라이브홀">
+  <meta property="og:title" content="졸업연주 : The Concert — 김종호">
+  <meta property="og:description" content="2027.01.30 (토) 18:00 · 펄스 라이브홀 · with YUSOKU">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="theme-color" content="#121212">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css?v=1">
+</head>
+<body class="is-loading">
+
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <a class="brand" href="#top">KIM JONG HO <span>졸업연주</span></a>
+    <nav class="nav">
+      <a href="#info">공연정보</a>
+      <a href="#albums">앨범</a>
+      <a href="#lineup">출연진</a>
+      <a href="#booking">예매</a>
+    </nav>
+    <button class="sound" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-lb">SOUND OFF</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- 1. 메인 포스터 -->
+    <section class="hero" aria-label="메인 포스터">
+      <div class="poster" id="poster" role="img" aria-label="졸업연주 The Concert 포스터 — 김종호, with YUSOKU"></div>
+
+      <div class="hero-info">
+        <p class="hero-kicker">JOREUP YEONJU : THE CONCERT</p>
+        <h1 class="hero-title">졸업연주<small>KIM JONG HO <em>with YUSOKU</em></small></h1>
+        <dl class="hero-meta">
+          <div><dt>DATE</dt><dd><span data-f="dateLabel"></span> <span data-f="time"></span></dd></div>
+          <div><dt>VENUE</dt><dd><span data-f="venue"></span> <span data-f="venueDetail"></span></dd></div>
+          <div><dt>TICKET</dt><dd data-f="price"></dd></div>
+          <div><dt>GUEST</dt><dd data-f="guests"></dd></div>
+        </dl>
+        <a class="cta cta-ticket" data-link="ticket" target="_blank" rel="noopener">
+          <span class="cta-main">티켓 예매하기</span>
+          <span class="cta-sub">DUDOONG →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 공연 정보 -->
+    <section class="sec info" id="info">
+      <h2 class="sec-title"><span>INFORMATION</span>공연 정보</h2>
+      <div class="ticket-stub">
+        <div class="stub-main">
+          <p class="stub-kicker">ADMIT ONE</p>
+          <p class="stub-title" data-f="title"></p>
+          <dl class="stub-grid">
+            <div><dt>일시</dt><dd><span data-f="dateLabel"></span> <span data-f="time"></span></dd></div>
+            <div><dt>장소</dt><dd><span data-f="venue"></span> <span data-f="venueDetail"></span></dd></div>
+            <div><dt>주소</dt><dd data-f="address"></dd></div>
+            <div><dt>티켓</dt><dd data-f="price"></dd></div>
+            <div><dt>러닝타임</dt><dd data-f="runtime"></dd></div>
+            <div><dt>출연</dt><dd>김종호 · with YUSOKU · Sycho, Jxell 외</dd></div>
+          </dl>
+          <a class="map-link" data-link="mapUrl" target="_blank" rel="noopener">지도에서 보기 ↗</a>
+        </div>
+        <div class="stub-tear" aria-hidden="true">
+          <span class="stub-date">2027.01.30</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 앨범 -->
+    <section class="sec albums" id="albums">
+      <h2 class="sec-title"><span>DISCOGRAPHY</span>앨범 소개</h2>
+      <div class="album-list" id="album-list"></div>
+    </section>
+
+    <!-- 4. 출연진 -->
+    <section class="sec lineup" id="lineup">
+      <h2 class="sec-title"><span>LINE UP</span>출연진</h2>
+      <ul class="lineup-list" id="lineup-list"></ul>
+    </section>
+
+    <!-- 5. 예매 -->
+    <section class="sec booking" id="booking">
+      <h2 class="sec-title"><span>RESERVATION</span>예매하기</h2>
+      <p class="booking-lead"><span data-f="dateLabel"></span> <span data-f="time"></span> · <span data-f="venue"></span></p>
+      <div class="booking-btns">
+        <a class="cta cta-ticket big" data-link="ticket" target="_blank" rel="noopener">
+          <span class="cta-main">티켓 예매하기</span>
+          <span class="cta-sub">DUDOONG →</span>
+        </a>
+        <a class="cta cta-form" data-link="bookingForm" target="_blank" rel="noopener">
+          <span class="cta-main">예매 신청서</span>
+          <span class="cta-sub">GOOGLE FORM →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2027 KIM JONG HO · 졸업연주 : The Concert</p>
+  </footer>
+
+  <!-- 모바일: 화면 아래 고정 예매 버튼 -->
+  <a class="dock" data-link="ticket" target="_blank" rel="noopener">
+    <span>티켓 예매하기</span><b>→</b>
+  </a>
+
+  <audio id="bgm" src="assets/audio/bgm.mp3" preload="none" loop></audio>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script type="module" src="assets/js/main.js?v=1"></script>
+</body>
+</html>

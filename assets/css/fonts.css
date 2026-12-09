@@ -1,0 +1,55 @@
+/* 글씨체만 바꾼 레이어 (레이아웃·색은 main.css 그대로)
+   한글 제목: Black Han Sans / 영문 큰 글씨: Bungee / 곡명·이름: Archivo Black / 라벨·본문: Pretendard */
+@font-face { font-family: "Bungee"; src: url("../fonts/bungee.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("../fonts/archivo-black.woff2") format("woff2"); font-display: swap; }
+:root {
+  --ko: "BHS", "Pretendard", sans-serif;
+  --en: "Bungee", "BHS", sans-serif;
+  --nm: "Archivo Black", "BHS", sans-serif;
+  --lb: 800 14px/1.2 "Pretendard", sans-serif;
+}
+.brand { font: 400 18px/1 var(--en); letter-spacing: 0; }
+.brand span { font-family: var(--ko); font-weight: 400; font-size: 15px; }
+.hero-kicker { font: var(--lb); letter-spacing: .01em; }
+.hero-title { font: 400 clamp(52px, 6.4vw, 80px)/1.02 var(--ko); letter-spacing: 0; }
+.hero-title small { font: 400 clamp(20px, 2.4vw, 28px)/1.15 var(--en); letter-spacing: 0; }
+.hero-meta dt { font: 700 13px/1 "Pretendard", sans-serif; letter-spacing: 0; }
+.cta-main { font: 400 30px/1.05 var(--ko); }
+.cta-sub { font: 800 14px/1 "Pretendard", sans-serif; letter-spacing: .01em; }
+.sec-title { font: 400 30px/1.2 var(--ko); }
+.sec-title span { font: 400 clamp(44px, 8.5vw, 100px)/1 var(--en); letter-spacing: 0; margin-bottom: 6px; }
+.stub-kicker { font: var(--lb); letter-spacing: .01em; }
+.stub-title { font: 400 clamp(28px, 4vw, 42px)/1.15 var(--ko); }
+.stub-grid dt { font: 700 13px/1 "Pretendard", sans-serif; letter-spacing: 0; }
+.stub-date { font: 400 30px/1 var(--en); letter-spacing: 0; }
+.album-no { font: var(--lb); letter-spacing: .01em; }
+.album-title { font: 400 clamp(40px, 6vw, 72px)/1 var(--en); letter-spacing: 0; }
+.album-title.ko { font: 400 clamp(46px, 6.6vw, 80px)/1 var(--ko); letter-spacing: 0; }
+.album-en { font: 700 16px/1.3 "Pretendard", sans-serif; letter-spacing: .01em; }
+.album-date { letter-spacing: .02em; }
+.trk-no { font: 400 14px/1 var(--en); letter-spacing: 0; }
+.trk-tt b { font: 400 17px/1.25 var(--nm); letter-spacing: 0; }
+.trk-tt b.ko { font: 400 18px/1.25 var(--ko); letter-spacing: 0; }
+.lu-head { font: 400 26px/1 var(--en); letter-spacing: 0; }
+.pf-photo span { font: 400 clamp(90px, 14vw, 150px)/1 var(--en); }
+.pf-name { font: 400 clamp(28px, 3.6vw, 38px)/1.15 var(--ko); }
+.pf-name:not(:lang(ko)) { }
+.pf-en { font: 400 18px/1.2 var(--en); letter-spacing: 0; }
+.lu-guests li { font: 400 clamp(17px, 2vw, 22px)/1 var(--nm); }
+.dock { font: 400 20px/1 var(--ko); }
+.sound { letter-spacing: .02em; }
+
+/* 큰 글씨: 은은한 그라데이션 + 종이 질감(노이즈) */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --g-yellow: linear-gradient(170deg, #fff3a6 0%, #ffd51c 42%, #ffc01c 75%, #ff9a24 100%);
+  --g-white: linear-gradient(170deg, #ffffff 0%, #f6f3ea 50%, #d8d3c6 100%);
+}
+.sec-title span, .stub-date, .pf-photo span, .hero-title .ht, .album-title {
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 160px 160px, 100% 100%;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .4));
+}
+.sec-title span, .stub-date, .pf-photo span { background-image: var(--grain), var(--g-yellow); }
+.hero-title .ht { display: inline-block; }
+.hero-title .ht, .album-title { background-image: var(--grain), var(--g-white); }

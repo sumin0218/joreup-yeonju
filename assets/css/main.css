@@ -151,7 +151,24 @@ a { color: inherit; }
 .album-en { margin: 0; font: 400 20px/1.2 var(--cond); letter-spacing: .12em; color: #aaa; }
 .album-date { display: inline-block; margin: 18px 0 0; padding: 7px 11px; background: var(--yellow); color: var(--ink); font: 900 12px/1 var(--sans); letter-spacing: .12em; }
 .album-desc { margin: 18px 0 0; font-size: 16px; color: #ccc; }
-.tracks { margin: 18px 0 0; padding-left: 1.4em; font-weight: 700; }
+.tracks { list-style: none; margin: 20px 0 0; padding: 0; border-top: 2px solid rgba(236, 236, 236, .16); }
+.tracks li { border-bottom: 1px solid rgba(236, 236, 236, .12); }
+.trk { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr) 30px; align-items: center; gap: 10px; width: 100%; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.trk:hover { background: rgba(236, 236, 236, .05); }
+.trk-no { font: 400 15px/1 var(--cond); letter-spacing: .12em; color: #8a8a8a; }
+.trk-tt { min-width: 0; }
+.trk-tt b { display: block; font: 400 20px/1.15 var(--cond); letter-spacing: .03em; color: #fff; }
+.trk-tt b.ko { font: 800 17px/1.3 var(--sans); letter-spacing: -.01em; }
+.trk-tt small { display: block; margin-top: 3px; font-size: 12px; line-height: 1.35; color: #9a9a9a; }
+.trk-ic { justify-self: end; width: 28px; height: 28px; border-radius: 50%; background: var(--paper); position: relative; transition: background .2s; }
+.trk-ic::before { content: ""; position: absolute; left: 11px; top: 8px; border-left: 9px solid var(--ink); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.trk.playing .trk-ic, .trk.loading .trk-ic { background: var(--flame); }
+.trk.playing .trk-ic::before { left: 9px; top: 9px; width: 3px; height: 10px; border: 0; background: var(--ink); box-shadow: 6px 0 0 var(--ink); }
+.trk.loading .trk-ic::before { left: 7px; top: 7px; width: 14px; height: 14px; border: 2px solid var(--ink); border-right-color: transparent; border-radius: 50%; animation: trk-spin .7s linear infinite; box-sizing: border-box; }
+@keyframes trk-spin { to { transform: rotate(360deg); } }
+.trk-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--flame); transform-origin: left; transform: scaleX(var(--p, 0)); }
+.trk.playing .trk-no, .trk.playing .trk-tt b { color: var(--yellow); }
+.tracks-hint { margin: 10px 0 0; font-size: 12px; color: #777; letter-spacing: .02em; }
 .album-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 12px 18px; background: var(--paper); color: var(--ink); font: 900 16px/1 var(--sans); text-decoration: none; box-shadow: 5px 5px 0 var(--flame); transition: transform .15s, box-shadow .15s; }
 .album-link:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--flame); }
 .album-link b { color: var(--flame); }

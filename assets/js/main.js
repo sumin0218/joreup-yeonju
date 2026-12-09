@@ -3,7 +3,7 @@ import { buildPoster, enterPoster } from "./poster.js?v=3";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const data = await fetch("data/site.json?v=3").then((r) => r.json());
+const data = await fetch("data/site.json?v=4").then((r) => r.json());
 const C = data.concert, LINKS = { ...data.links, mapUrl: C.mapUrl };
 
 // data-f="키" 자리에 공연 정보 채우기
@@ -31,8 +31,15 @@ function renderAlbums() {
         ${a.titleEn && a.titleEn !== a.title ? `<p class="album-en">${esc(a.titleEn)}</p>` : ""}
         ${a.release ? `<p class="album-date">RELEASED ${esc(a.release)}</p>` : ""}
         ${a.desc ? `<p class="album-desc">${esc(a.desc)}</p>` : ""}
-        ${a.tracks.length ? `<ol class="tracks">${a.tracks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : ""}
-        ${a.link ? `<a class="album-link" href="${esc(a.link)}" target="_blank" rel="noopener">▶ 벅스에서 듣기 <b>↗</b></a>` : ""}
+        ${a.tracks.length ? `<ol class="tracks">${a.tracks.map((t) => `
+          <li><button class="trk" type="button" data-src="${esc(t.preview)}" data-title="${esc(t.title)}" aria-label="${esc(t.title)} 15초 미리듣기">
+            <span class="trk-no">${String(t.no).padStart(2, "0")}</span>
+            <span class="trk-tt"><b class="${/[가-힣]/.test(t.title) ? "ko" : ""}">${esc(t.title)}</b>${t.feat ? `<small>${esc(t.feat)}</small>` : ""}</span>
+            <span class="trk-ic" aria-hidden="true"></span>
+            <i class="trk-bar" aria-hidden="true"></i>
+          </button></li>`).join("")}</ol>
+          <p class="tracks-hint">곡을 누르면 15초 미리듣기</p>` : ""}
+        ${a.link ? `<a class="album-link" href="${esc(a.link)}" target="_blank" rel="noopener">▶ 멜론에서 듣기 <b>↗</b></a>` : ""}
       </div>
     </article>`).join("");
 }
@@ -87,9 +94,49 @@ function initSound() {
   });
 }
 
+// 15초 미리듣기: 한 번에 한 곡, 재생 중엔 배경음악을 잠시 멈췄다가 끝나면 다시 켜요
+function initPreview() {
+  const pv = new Audio();
+  pv.preload = "none";
+  const bgm = $("#bgm");
+  let cur = null, raf = 0, bgmWas = false;
+  const tick = () => {
+    if (cur && pv.duration) cur.style.setProperty("--p", Math.min(1, pv.currentTime / pv.duration));
+    raf = requestAnimationFrame(tick);
+  };
+  const stop = (resume = true) => {
+    cancelAnimationFrame(raf);
+    if (cur) { cur.classList.remove("playing", "loading"); cur.style.setProperty("--p", 0); }
+    cur = null;
+    pv.pause();
+    if (resume && bgmWas && document.body.classList.contains("sound-on")) bgm.play().catch(() => {});
+    bgmWas = false;
+  };
+  pv.addEventListener("ended", () => stop());
+  pv.addEventListener("playing", () => cur?.classList.replace("loading", "playing"));
+  $("#album-list").addEventListener("click", async (e) => {
+    const b = e.target.closest(".trk");
+    if (!b) return;
+    if (b === cur) { stop(); return; }
+    const was = cur ? bgmWas : !bgm.paused;
+    stop(false);
+    bgmWas = was;
+    bgm.pause();
+    cur = b;
+    b.classList.add("loading");
+    pv.src = b.dataset.src;
+    try { await pv.play(); tick(); }
+    catch (err) { stop(); }
+    window.gtag?.("event", "preview_play", { title: b.dataset.title });
+  });
+  // 사운드 버튼을 켜면 미리듣기는 멈춰요
+  $(".sound").addEventListener("click", () => { if (cur) stop(false); });
+}
+
 fill();
 wireLinks();
 renderAlbums();
+initPreview();
 renderLineup();
 initSound();
 

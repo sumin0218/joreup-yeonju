@@ -33,8 +33,63 @@
       "cover": "assets/img/albums/graduation-recital.webp",
       "release": "2026.02.25",
       "desc": "",
-      "tracks": [],
-      "link": "https://music.bugs.co.kr/album/20799431"
+      "tracks": [
+        {
+          "no": 1,
+          "title": "Intro",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-01.mp3"
+        },
+        {
+          "no": 2,
+          "title": "죗값",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-02.mp3"
+        },
+        {
+          "no": 3,
+          "title": "What if",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-03.mp3"
+        },
+        {
+          "no": 4,
+          "title": "헐떡고개",
+          "feat": "Feat. lil mosa, Jxell · Prod. xrface",
+          "preview": "assets/audio/preview/graduation-recital-04.mp3"
+        },
+        {
+          "no": 5,
+          "title": "Intermission",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-05.mp3"
+        },
+        {
+          "no": 6,
+          "title": "Still",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-06.mp3"
+        },
+        {
+          "no": 7,
+          "title": "졸업연주",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-07.mp3"
+        },
+        {
+          "no": 8,
+          "title": "수원랑데뷰",
+          "feat": "Feat. USVCK, Jxell, DAVIDOPE, lil dongu, lil mosa, NKMR, joonyjin, ITS STAY, NASVN",
+          "preview": "assets/audio/preview/graduation-recital-08.mp3"
+        },
+        {
+          "no": 9,
+          "title": "Outro",
+          "feat": "",
+          "preview": "assets/audio/preview/graduation-recital-09.mp3"
+        }
+      ],
+      "link": "https://www.melon.com/album/detail.htm?albumId=13033939"
     },
     {
       "id": "modern-classic",
@@ -43,8 +98,45 @@
       "cover": "assets/img/albums/modern-classic.webp",
       "release": "",
       "desc": "",
-      "tracks": [],
-      "link": "https://music.bugs.co.kr/album/20672590"
+      "tracks": [
+        {
+          "no": 1,
+          "title": "EVERYBODY",
+          "feat": "",
+          "preview": "assets/audio/preview/modern-classic-01.mp3"
+        },
+        {
+          "no": 2,
+          "title": "백수",
+          "feat": "",
+          "preview": "assets/audio/preview/modern-classic-02.mp3"
+        },
+        {
+          "no": 3,
+          "title": "ALL I KNOW",
+          "feat": "feat. lil mosa",
+          "preview": "assets/audio/preview/modern-classic-03.mp3"
+        },
+        {
+          "no": 4,
+          "title": "BIG STEP",
+          "feat": "",
+          "preview": "assets/audio/preview/modern-classic-04.mp3"
+        },
+        {
+          "no": 5,
+          "title": "VINE",
+          "feat": "",
+          "preview": "assets/audio/preview/modern-classic-05.mp3"
+        },
+        {
+          "no": 6,
+          "title": "JUNGLE",
+          "feat": "feat. USVCK, Dr.Davidope · Bonus",
+          "preview": "assets/audio/preview/modern-classic-06.mp3"
+        }
+      ],
+      "link": "https://www.melon.com/album/detail.htm?albumId=11598627"
     }
   ],
   "performers": {

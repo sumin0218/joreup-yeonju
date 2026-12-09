@@ -17,12 +17,11 @@
     "addressEn": "B1, 12 Juheung-gil, Seocho-gu, Seoul, South Korea",
     "price": "10,000원",
     "priceEn": "10,000 KRW",
-    "with": "YUSOKU",
+    "with": "DJ YUSOKU",
     "guests": "Sycho, Jxell and more..."
   },
   "links": {
     "ticket": "https://dudoong.com/events/2000",
-    "bookingForm": "",
     "instagram": ""
   },
   "albums": [
@@ -147,9 +146,10 @@
         "photo": ""
       },
       {
-        "name": "YUSOKU",
+        "name": "DJ YUSOKU",
         "nameEn": "",
-        "photo": ""
+        "photo": "",
+        "initial": "Y"
       }
     ],
     "guests": [

@@ -3,7 +3,7 @@ import { buildPoster, enterPoster } from "./poster.js?v=3";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const data = await fetch("data/site.json?v=5").then((r) => r.json());
+const data = await fetch("data/site.json?v=6").then((r) => r.json());
 const C = data.concert, LINKS = { ...data.links, mapUrl: C.mapUrl };
 
 // data-f="키" 자리에 공연 정보 채우기
@@ -16,7 +16,6 @@ function wireLinks() {
   document.querySelectorAll("[data-link]").forEach((a) => {
     const k = a.dataset.link;
     let href = LINKS[k];
-    if (k === "bookingForm" && !href) { href = LINKS.ticket; a.classList.add("is-fallback"); }
     if (href) a.href = href; else a.removeAttribute("href");
   });
 }
@@ -51,7 +50,7 @@ function renderLineup() {
       <h3 class="lu-head">MAIN ARTIST</h3>
       <ul class="lu-main">${P.main.map((p) => `
         <li class="pf main">
-          <div class="pf-photo">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : `<span aria-hidden="true">${esc((p.nameEn || p.name)[0])}</span>`}</div>
+          <div class="pf-photo">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : `<span aria-hidden="true">${esc(p.initial || (p.nameEn || p.name)[0])}</span>`}</div>
           <p class="pf-name">${esc(p.name)}</p>
           ${p.nameEn ? `<p class="pf-en">${esc(p.nameEn)}</p>` : ""}
         </li>`).join("")}
@@ -142,7 +141,6 @@ function initTracking() {
     const k = a.dataset.link;
     const where = a.classList.contains("dock") ? "dock" : a.closest(".hero") ? "hero" : a.closest("section")?.id || "etc";
     if (k === "ticket") track("ticket_click", { position: where });
-    else if (k === "bookingForm") track("booking_click", { position: where });
     else if (k === "mapUrl") track("map_click");
     else if (a.closest(".album")) track("melon_click", { album: a.closest(".album").querySelector(".album-title")?.textContent, position: a.classList.contains("album-cover") ? "cover" : "button" });
   }, true);

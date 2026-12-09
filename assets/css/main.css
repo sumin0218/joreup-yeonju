@@ -201,7 +201,7 @@ a { color: inherit; }
 .booking { text-align: center; padding-bottom: 150px; }
 .booking .sec-title { text-align: center; }
 .booking-lead { margin: -18px 0 40px; font-weight: 800; font-size: 18px; color: #ccc; }
-.booking-btns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; max-width: 780px; margin: 0 auto; text-align: left; }
+.booking-btns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 520px; margin: 0 auto; text-align: left; }
 .cta.big { padding: 30px; }
 .cta.big .cta-main { font-size: 38px; }
 

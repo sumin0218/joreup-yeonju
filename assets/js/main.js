@@ -3,7 +3,7 @@ import { buildPoster, enterPoster } from "./poster.js?v=3";
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const data = await fetch("data/site.json?v=4").then((r) => r.json());
+const data = await fetch("data/site.json?v=5").then((r) => r.json());
 const C = data.concert, LINKS = { ...data.links, mapUrl: C.mapUrl };
 
 // data-f="키" 자리에 공연 정보 채우기
@@ -127,14 +127,31 @@ function initPreview() {
     pv.src = b.dataset.src;
     try { await pv.play(); tick(); }
     catch (err) { stop(); }
-    window.gtag?.("event", "preview_play", { title: b.dataset.title });
+    track("preview_play", { title: b.dataset.title, album: b.closest(".album")?.querySelector(".album-title")?.textContent });
   });
   // 사운드 버튼을 켜면 미리듣기는 멈춰요
   $(".sound").addEventListener("click", () => { if (cur) stop(false); });
 }
 
+// GA 이벤트: 어떤 버튼으로 예매/멜론에 갔는지
+const track = (name, params) => window.gtag?.("event", name, params);
+function initTracking() {
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    const k = a.dataset.link;
+    const where = a.classList.contains("dock") ? "dock" : a.closest(".hero") ? "hero" : a.closest("section")?.id || "etc";
+    if (k === "ticket") track("ticket_click", { position: where });
+    else if (k === "bookingForm") track("booking_click", { position: where });
+    else if (k === "mapUrl") track("map_click");
+    else if (a.closest(".album")) track("melon_click", { album: a.closest(".album").querySelector(".album-title")?.textContent, position: a.classList.contains("album-cover") ? "cover" : "button" });
+  }, true);
+  $(".sound").addEventListener("click", () => setTimeout(() => track("sound_toggle", { state: document.body.classList.contains("sound-on") ? "on" : "off" }), 0));
+}
+
 fill();
 wireLinks();
+initTracking();
 renderAlbums();
 initPreview();
 renderLineup();

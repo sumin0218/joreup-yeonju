@@ -32,3 +32,11 @@
 .pf:nth-child(2)::after { transform: rotate(-4deg); }
 .lu-guests li, .lu-guests li:nth-child(3n+2), .lu-guests li:nth-child(3n) { background: var(--cut); border-radius: 3px; box-shadow: var(--lift-s); }
 @media (max-width: 640px) { .poster { box-shadow: 0 0 0 4px var(--cut), var(--lift); } .dock { border-color: var(--cut); box-shadow: 0 8px 26px rgba(0,0,0,.6); } }
+
+/* 배경: 필름 그레인 (밝은 입자 + 어두운 입자 두 겹) */
+html, body {
+  background-color: #121212;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='a' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .32 -.08'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='b' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23b)'/%3E%3C/svg%3E");
+}

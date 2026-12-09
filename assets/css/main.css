@@ -71,6 +71,7 @@ a { color: inherit; }
 .frame { position: absolute; inset: 0; --u: calc(100cqw / 3508); }
 .poster:not(.is-ready) .frame { visibility: hidden; }
 .pl { position: absolute; transform-origin: var(--o); }
+.pl-in { position: absolute; }
 .pl img { width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 
 /* 입장이 끝나면 흔들림 */

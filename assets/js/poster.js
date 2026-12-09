@@ -11,8 +11,7 @@ const MOTION = {
   "sil-logo":    { enter: "fade",  idle: "none",   t: 0.15 },
   "sil-concert": { enter: "fade",  idle: "none",   t: 0.15 },
   "sil-man":     { enter: "rise",  idle: "breath", t: 0.35, o: "50% 100%", a: 0.6 },
-  "man-body":    { enter: "rise",  idle: "breath", t: 0.45, o: "50% 100%", a: 0.8 },
-  "man-head":    { enter: "drop",  idle: "bob",    t: 1.05, o: "50% 90%",  a: 3 },
+  "man":         { enter: "rise",  idle: "breath", t: 0.45, o: "50% 100%", a: 0.8 },  // 몸(도리토스) + 얼굴을 한 덩어리로
   "logo":        { enter: "slam",  idle: "pulse",  t: 1.45, o: "45% 55%",  a: 1.2 },
   "pizza":       { enter: "spin",  idle: "spin",   t: 1.75, o: "50% 50%" },
   "cctv":        { enter: "swing", idle: "swing",  t: 1.85, o: "30% 0%",   a: 7 },
@@ -32,6 +31,9 @@ const MOTION = {
   "bar":         { enter: "fade",  idle: "none",   t: 3.1 },
 };
 
+// 한 덩어리로 움직일 레이어 묶음 (묶음 id: 레이어 id 목록)
+const GROUPS = { man: ["man-body", "man-head"] };
+
 // 포스터 위 글자 (Figma 텍스트 레이어 위치 그대로, 실제 글자로 그려요)
 function textLayers(C) {
   return `
@@ -50,14 +52,35 @@ export async function buildPoster(root, C) {
   const layers = await fetch("assets/img/poster/layers.json?v=3").then((r) => r.json());
   const frame = document.createElement("div");
   frame.className = "frame";
-  for (const L of layers) {
-    const m = MOTION[L.id] || { enter: "fade", idle: "none" };
+  const P = (v, base) => `${(v / base * 100).toFixed(4)}%`;
+  const byId = Object.fromEntries(layers.map((L) => [L.id, L]));
+  const groupOf = {};
+  for (const [g, ids] of Object.entries(GROUPS)) for (const id of ids) groupOf[id] = g;
+  const made = {};
+  const img = (id) => `<img src="assets/img/poster/${id}.webp?v=3" alt="" draggable="false" ${id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+  const layerEl = (id, box) => {
+    const m = MOTION[id] || { enter: "fade", idle: "none" };
     const el = document.createElement("div");
     el.className = `pl idle-${m.idle}`;
-    el.dataset.id = L.id;
-    const P = (v, base) => `${(v / base * 100).toFixed(4)}%`;
-    el.style.cssText = `left:${P(L.x, FRAME.w)};top:${P(L.y, FRAME.h)};width:${P(L.w, FRAME.w)};height:${P(L.h, FRAME.h)};--o:${m.o || "50% 50%"};--a:${m.a || 0}deg;--d:${(3 + (L.w % 7) * 0.35).toFixed(2)}s;--dl:${(-(L.h % 5) * 0.6).toFixed(2)}s`;
-    el.innerHTML = `<img src="assets/img/poster/${L.id}.webp?v=3" alt="" draggable="false" ${L.id === "bg" ? 'fetchpriority="high"' : 'decoding="async"'}>`;
+    el.dataset.id = id;
+    el.style.cssText = `left:${P(box.x, FRAME.w)};top:${P(box.y, FRAME.h)};width:${P(box.w, FRAME.w)};height:${P(box.h, FRAME.h)};--o:${m.o || "50% 50%"};--a:${m.a || 0}deg;--d:${(3 + (box.w % 7) * 0.35).toFixed(2)}s;--dl:${(-(box.h % 5) * 0.6).toFixed(2)}s`;
+    return el;
+  };
+  for (const L of layers) {
+    const g = groupOf[L.id];
+    if (g) {
+      if (made[g]) continue;
+      made[g] = true;
+      const parts = GROUPS[g].map((id) => byId[id]).filter(Boolean);
+      const x = Math.min(...parts.map((p) => p.x)), y = Math.min(...parts.map((p) => p.y));
+      const box = { x, y, w: Math.max(...parts.map((p) => p.x + p.w)) - x, h: Math.max(...parts.map((p) => p.y + p.h)) - y };
+      const el = layerEl(g, box);
+      el.innerHTML = parts.map((p) => `<div class="pl-in" style="left:${P(p.x - x, box.w)};top:${P(p.y - y, box.h)};width:${P(p.w, box.w)};height:${P(p.h, box.h)}">${img(p.id)}</div>`).join("");
+      frame.append(el);
+      continue;
+    }
+    const el = layerEl(L.id, L);
+    el.innerHTML = img(L.id);
     frame.append(el);
     // 글자는 막대 바로 위, 깡통 무리보다 위에
     if (L.id === "bar") frame.insertAdjacentHTML("beforeend", textLayers(C));
